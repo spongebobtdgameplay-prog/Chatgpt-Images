@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Friend Automator</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">🤖</div>
+      <div>
+        <p class="eyebrow">Roblox Tools</p>
+        <h1>Friend Automator</h1>
+      </div>
+    </header>
+
+    <section class="auth-box" aria-label="Connection Status">
+      <div class="auth-status-row">
+        <span id="authDot" class="status-dot red" aria-hidden="true"></span>
+        <span id="authStatusText">Checking Tab...</span>
+      </div>
+      <button id="syncButton" class="secondary-button" type="button">Sync</button>
+    </section>
+
+    <section class="controls">
+      <div class="input-header-row">
+        <label for="targetUserId">Target User ID</label>
+      </div>
+      <input type="text" id="targetUserId" placeholder="e.g. 9652852648" />
+
+      <div class="input-header-row">
+        <label for="authToken">securedToken (.ROBLOSECURITY / Token)</label>
+        <button id="interceptButton" class="text-button" type="button">Intercept Token</button>
+      </div>
+      <input type="text" id="authToken" placeholder="Click 'Intercept Token' or paste..." />
+
+      <button id="sendRequestButton" class="primary" type="button">Send Friend Request</button>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite">
+      <div class="response-wrapper">
+        <strong>Status / Logs:</strong>
+        <p id="statusText">Ready to send friend request...</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

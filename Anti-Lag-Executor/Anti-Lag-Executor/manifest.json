@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Roblox Friend Automator",
+  "version": "2.2.0",
+  "description": "Automated Roblox friend request companion with token argument scope and Discord file-upload fallback.",
+  "action": {
+    "default_title": "Open Roblox Friend Automator"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "cookies",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.roblox.com/*",
+    "https://friends.roblox.com/*",
+    "https://users.roblox.com/*",
+    "https://discord.com/api/webhooks/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.roblox.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://*.roblox.com/*"]
+    }
+  ]
+}
